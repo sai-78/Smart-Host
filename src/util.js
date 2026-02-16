@@ -5,6 +5,10 @@ export function optimizeOccupancy(
     freeEconomyRooms,
     guests
 ) {
+     // Ensure non-negative values to prevent negative room calculations
+    freePremiumRooms = Math.max(0, freePremiumRooms);
+    freeEconomyRooms = Math.max(0, freeEconomyRooms);
+    
     const premiumCandidates = guests
         .filter((price) => price >= 100)
         .sort((a, b) => b - a);
