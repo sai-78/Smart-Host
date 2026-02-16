@@ -14,8 +14,8 @@ export default function App() {
   // calculate optimized allocation whenever inputs change
   const result = useMemo(() => {
     return optimizeOccupancy(
-      Number(freePremiumRooms) || 0,
-      Number(freeEconomyRooms) || 0,
+      Math.max(0, Number(freePremiumRooms) || 0),
+      Math.max(0, Number(freeEconomyRooms) || 0),
       GUESTS
     );
   }, [freePremiumRooms, freeEconomyRooms]);
@@ -30,6 +30,7 @@ export default function App() {
           <label>Free Premium Rooms:</label>
           <input
             type="number"
+            min="0
             data-testid="free-premium-rooms"
             value={freePremiumRooms}
             onChange={(e) =>
@@ -43,6 +44,7 @@ export default function App() {
           <label>Free Economy Rooms:</label>
           <input
             type="number"
+            min="0"
             data-testid="free-economy-rooms"
             value={freeEconomyRooms}
             onChange={(e) =>
